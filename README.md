@@ -1,26 +1,28 @@
-# Da Scaffali a Accessibility Specialist — Mappa Mentale Interattiva
+# Retail → Accessibility Specialist — Interactive Roadmap
 
-Mappa mentale interattiva del piano di transizione di 18 mesi da addetto supermercato (OBI Brescia) a **digital accessibility specialist** (remote EU), basata sulla regola di Pareto: il 20% vitale delle azioni che produce l'80% del risultato.
+An interactive mind map of an **18-month, Pareto-driven career transition** from retail work to **digital accessibility specialist** (remote EU). Built for anyone starting from a non-tech day job in the EAA era: keep your salary, study the vital 20%, and exit on numbers — not hope.
 
-## Apri la mappa
+## Open the map
 
-La pagina è pubblicata con **GitHub Pages** (Settings → Pages → branch `main`, root). Oppure **scarica `index.html` e aprila in qualsiasi browser** — è un file unico auto-contenuto: funziona offline, da mobile, con qualsiasi VPN.
+Published with **GitHub Pages** (Settings → Pages → branch `main`, root). You can also **download `index.html` and open it in any browser** — it is a single self-contained file: works offline, on mobile, behind any VPN. Zero external dependencies, no build step.
 
-## Uso
+## How to use it
 
-- **Clicca un nodo** per aprirlo/chiuderlo
-- **Trascina** per muoverti · rotellina o bottoni per lo zoom · **Centra** per la vista d'insieme
-- Le spunte della **checklist 90 giorni** si salvano nel browser (localStorage)
-- Tastiera: frecce per navigare, Invio/Spazio per aprire e chiudere
+- **Click a node** to expand or collapse it
+- **Drag** to pan · mouse wheel or buttons to zoom · **Fit** to reframe everything
+- The **90-day checklist** ticks are saved in your browser (localStorage)
+- Keyboard: arrow keys to move between nodes, Enter/Space to expand or collapse
 
-## I 7 rami
+## The 7 branches
 
-1. **Il traguardo** — stipendio Italia (~€46.6k lordi), 93% remote/ibrido, EAA in vigore dal 28/06/2025
-2. **Le tue 4 armi** — gli asset nascosti nel CV (web design, audit di conformità CIMA, formazione, KPI)
-3. **Pareto: 15h/settimana** — attività VITALI / LIMITATE / VIETATE con barre ore visuali
-4. **Le 6 fasi** — F0 Setup → F5 La caccia, ognuna con criteri d'uscita misurabili
-5. **Trigger numerici** — si lascia il lavoro solo con €1.500/mese × 3 mesi o contratto firmato
-6. **Soldi & piani B** — costo totale €500–800, tre reti di sicurezza
-7. **Checklist 90 giorni** — 5 voci con spunte persistenti
+1. **The destination** — pay benchmarks (EU ≈ $56.8k, US ≈ $142k), 93% remote/hybrid, EAA enforceable since 28 June 2025, 95.9% of top-1M homepages failing WCAG checks
+2. **Your hidden assets** — how to audit your own background: web experience, compliance work, training skills, KPI discipline
+3. **Pareto: 15 h/week** — VITAL / CAPPED / BANNED activities with visual hour bars
+4. **The 6 phases** — P0 Setup → P5 The hunt, each with measurable exit criteria
+5. **Numeric triggers** — quit the day job only with €1,500/month × 3 consecutive months, or a signed contract
+6. **Money & fallback plans** — total cost €500–800, three safety nets
+7. **90-day checklist** — 5 items with persistent ticks
 
-Vanilla JS, zero dipendenze esterne, nessuna build.
+## Tech
+
+Vanilla HTML/CSS/JS in one file · tidy-tree layout · FLIP-animated expand/collapse · `prefers-reduced-motion` support · keyboard navigable. No frameworks, no trackers, no external requests.

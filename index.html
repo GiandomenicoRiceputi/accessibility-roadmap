@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Da Scaffali a Accessibility Specialist — Mappa Mentale Interattiva</title>
+<title>Retail to Accessibility Specialist — Interactive Roadmap</title>
 <style>
   :root{
     --bg:#FCFBF8;
@@ -25,13 +25,12 @@
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{height:100%;}
   body{
-    font-family:'Figtree',-apple-system,'Segoe UI',sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
     background:var(--bg);
     color:var(--ink);
     overflow:hidden;
     -webkit-font-smoothing:antialiased;
   }
-
   header{
     position:fixed;inset:0 0 auto 0;z-index:20;
     display:flex;align-items:center;gap:12px;flex-wrap:wrap;
@@ -41,11 +40,7 @@
     border-bottom:1px solid var(--line);
   }
   .brand{display:flex;align-items:baseline;gap:10px;min-width:0;}
-  .brand h1{
-    font-family:'Plus Jakarta Sans','Figtree',sans-serif;
-    font-size:17px;font-weight:800;letter-spacing:-.01em;
-    white-space:nowrap;
-  }
+  .brand h1{font-size:17px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;}
   .brand .sub{font-size:12.5px;color:var(--ink-dim);white-space:nowrap;}
   .toolbar{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;}
   .tbtn{
@@ -54,21 +49,19 @@
     border:1px solid var(--line);border-radius:10px;
     background:var(--paper);color:var(--ink);
     cursor:pointer;
-    transition:transform .15s ease-out, box-shadow .15s ease-out, background .15s ease-out;
+    transition:transform .15s ease-out, box-shadow .15s ease-out;
   }
   .tbtn:hover{box-shadow:var(--shadow-hover);transform:translateY(-1px);}
   .tbtn:active{transform:translateY(0) scale(.97);}
   .tbtn:focus-visible{outline:3px solid var(--bluegray);outline-offset:2px;}
   .tbtn.icon{width:44px;padding:0;font-size:18px;line-height:1;}
   .zoomlabel{align-self:center;font-size:12.5px;color:var(--ink-dim);min-width:44px;text-align:center;}
-
   .hint{
     position:fixed;left:16px;bottom:14px;z-index:20;
     font-size:12.5px;color:var(--ink-dim);
     background:rgba(252,251,248,.9);border:1px solid var(--line);
     border-radius:10px;padding:8px 12px;max-width:min(92vw,520px);
   }
-
   #viewport{
     position:fixed;inset:0;z-index:1;
     cursor:grab;touch-action:none;
@@ -79,7 +72,6 @@
   #canvas{position:absolute;left:0;top:0;transform-origin:0 0;}
   #links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;}
   #links path{fill:none;stroke-width:2.2;opacity:.55;}
-
   .node{
     position:absolute;left:0;top:0;width:284px;
     background:var(--paper);
@@ -88,7 +80,7 @@
     box-shadow:var(--shadow);
     padding:12px 14px 12px 16px;
     cursor:pointer;user-select:none;
-    transition:box-shadow .18s ease-out, border-color .18s ease-out;
+    transition:box-shadow .18s ease-out;
     will-change:transform,opacity;
   }
   .node:hover{box-shadow:var(--shadow-hover);}
@@ -118,15 +110,10 @@
     font-size:11px;font-weight:700;border-radius:20px;
     color:#fff;background:var(--nc);white-space:nowrap;
   }
-
-  .node.root{
-    width:300px;padding:18px;
-    background:var(--ink);color:#F8F4EE;border-color:var(--ink);
-  }
-  .node.root .title{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;}
+  .node.root{width:300px;padding:18px;background:var(--ink);color:#F8F4EE;border-color:var(--ink);}
+  .node.root .title{font-size:18px;font-weight:800;}
   .node.root .sub{color:#CFC7B8;}
   .node.root .caret{background:#F8F4EE;color:var(--ink);}
-
   .hbar{height:6px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden;}
   .hbar i{display:block;height:100%;border-radius:3px;background:var(--nc);}
   .tag{
@@ -136,7 +123,6 @@
   .tag.vital{background:rgba(99,153,144,.16);color:#3E6B63;}
   .tag.capped{background:rgba(128,94,91,.14);color:#6B4E4B;}
   .tag.banned{background:rgba(180,71,63,.14);color:#8F352E;}
-
   .check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;}
   .check input{
     appearance:none;flex:none;width:22px;height:22px;margin-top:1px;
@@ -153,7 +139,6 @@
   .check input:focus-visible{outline:3px solid var(--bluegray);outline-offset:2px;}
   .check span{font-size:13.5px;font-weight:600;line-height:1.35;}
   .check input:checked + span{text-decoration:line-through;color:var(--ink-dim);}
-
   @media (max-width:640px){
     .brand .sub{display:none;}
     .node{width:236px;}
@@ -169,147 +154,151 @@
 
 <header>
   <div class="brand">
-    <h1>Da Scaffali a Accessibility Specialist</h1>
-    <span class="sub">18 mesi · la regola di Pareto applicata alla tua carriera</span>
+    <h1>Retail → Accessibility Specialist</h1>
+    <span class="sub">An 18-month, Pareto-driven career transition playbook</span>
   </div>
-  <div class="toolbar" role="toolbar" aria-label="Controlli mappa">
-    <button class="tbtn" id="btnExpand" type="button">Espandi tutto</button>
-    <button class="tbtn" id="btnCollapse" type="button">Comprimi</button>
-    <button class="tbtn icon" id="btnZoomOut" type="button" aria-label="Riduci zoom">−</button>
+  <div class="toolbar" role="toolbar" aria-label="Map controls">
+    <button class="tbtn" id="btnExpand" type="button">Expand all</button>
+    <button class="tbtn" id="btnCollapse" type="button">Collapse</button>
+    <button class="tbtn icon" id="btnZoomOut" type="button" aria-label="Zoom out">−</button>
     <span class="zoomlabel" id="zoomLabel">100%</span>
-    <button class="tbtn icon" id="btnZoomIn" type="button" aria-label="Aumenta zoom">+</button>
-    <button class="tbtn" id="btnFit" type="button">Centra</button>
+    <button class="tbtn icon" id="btnZoomIn" type="button" aria-label="Zoom in">+</button>
+    <button class="tbtn" id="btnFit" type="button">Fit</button>
   </div>
 </header>
 
-<div id="viewport" aria-label="Mappa mentale interattiva: trascina per muoverti, clicca i nodi per aprirli">
+<div id="viewport" aria-label="Interactive mind map: drag to pan, click nodes to expand">
   <div id="canvas">
     <svg id="links" aria-hidden="true"></svg>
   </div>
 </div>
 
-<p class="hint"><b>Trascina</b> per muoverti · <b>clicca un nodo</b> per aprirlo · i rami colorati sono le 7 aree del piano · le spunte della checklist si salvano da sole.</p>
+<p class="hint"><b>Drag</b> to pan · <b>click a node</b> to expand or collapse it · colored branches are the 7 areas of the plan · checklist ticks save automatically in your browser.</p>
 
 <script>
 /* ============================================================
-   Mappa mentale interattiva — Da scaffali a accessibility specialist
-   Vanilla JS · tidy-tree layout · FLIP-animated expand/collapse
+   Retail → Accessibility Specialist — interactive mind map
+   Vanilla JS · tidy-tree layout · animated expand/collapse
+   Self-contained: zero external dependencies, works offline
    ============================================================ */
 
 'use strict';
 
+/* ---------------- Data: the 7 branches of the plan ---------------- */
 const TREE = {
   id: 'root',
-  title: 'Da scaffali a specialist',
-  sub: '18 mesi · da OBI Brescia a esperto accessibilità · remote EU',
+  title: 'Retail → Accessibility Specialist',
+  sub: '18 months · keep your salary · exit on numbers, not hope',
   children: [
     {
-      id: 'goal', title: 'Il traguardo', badge: 'M12–15', color: 'var(--teal)',
+      id: 'goal', title: 'The destination', badge: 'M12–15', color: 'var(--teal)',
       children: [
-        { id: 'g1', title: '€46.600 lordi/anno in Italia', sub: '≈ <b>€2.300–2.500 netti/mese</b> — già sopra il tuo obiettivo' },
-        { id: 'g2', title: '93% dei ruoli è remote o ibrido', sub: 'Vivi a Brescia, lavori per il mercato europeo' },
-        { id: 'g3', title: 'EAA: legge dal 28/06/2025', sub: 'Le aziende <b>devono</b> comprare queste competenze — domanda creata dalla legge' },
-        { id: 'g4', title: '95,9% dei siti fallisce i test WCAG', sub: 'Domanda strutturale, non una moda passeggera' },
+        { id: 'g1', title: 'Why this field', sub: 'The EU Accessibility Act has been enforceable since <b>28 June 2025</b> — companies must buy these skills' },
+        { id: 'g2', title: 'Pay benchmark', sub: 'EU average ≈ <b>$56.8k</b> · Italy ≈ <b>€46.6k gross</b> · US ≈ $142k (WebAIM 2024 salary survey)' },
+        { id: 'g3', title: '93% remote or hybrid', sub: 'Live where you are, work for the European market' },
+        { id: 'g4', title: 'Structural demand', sub: '<b>95.9%</b> of the top 1M homepages fail automated WCAG checks — a shortage, not a trend' },
       ]
     },
     {
-      id: 'assets', title: 'Le tue 4 armi', badge: 'dal CV', color: 'var(--bluegray)',
+      id: 'assets', title: 'Your hidden assets', badge: 'audit yourself', color: 'var(--bluegray)',
       children: [
-        { id: 'a1', title: 'Web design + codice', sub: 'HTML, CSS, JS, Python — 2015–2024. L’audit è <b>HTML semantico applicato</b>: la tua curva è di mesi, non anni' },
-        { id: 'a2', title: 'CIMA: verifiche di conformità', sub: '2006–2008 · hai già fatto <b>audit normativi</b> con report tecnici — stessa struttura mentale' },
-        { id: 'a3', title: '5 anni da formatore', sub: 'MediaWorld / Unieuro · il mercato cerca chi <b>forma i team</b>, non solo chi corregge codice' },
-        { id: 'a4', title: '10+ anni a KPI', sub: 'Disciplina di processo e scadenze: esattamente ciò che un’agenzia paga in un auditor' },
-        { id: 'a5', title: 'Attenzione: l’inglese', sub: 'Dì <b>B2</b>, mai “native”. Il B2 tecnico basta per questo mercato — la credibilità no' },
+        { id: 'a1', title: 'Any web experience counts', sub: 'HTML, CSS, basic JS — auditing is <b>applied semantic HTML</b>. Your learning curve is months, not years' },
+        { id: 'a2', title: 'Compliance & process work', sub: 'Ever verified standards, safety or quality with written reports? That is <b>the same mental model</b> as accessibility auditing' },
+        { id: 'a3', title: 'Training & communication', sub: 'Ever trained colleagues or sold to customers? The market needs people who <b>train dev teams</b>, not just fix code' },
+        { id: 'a4', title: 'KPI discipline', sub: 'Retail teaches deadlines, process and reliability — exactly what agencies pay for in an auditor' },
+        { id: 'a5', title: 'Honesty flag: languages', sub: 'Claim your <b>real level</b> (e.g. B2). Technical English is enough for this market — credibility is not optional in compliance work' },
       ]
     },
     {
-      id: 'pareto', title: 'Pareto: 15h / settimana', badge: 'il 20% vitale', color: 'var(--amber)',
+      id: 'pareto', title: 'Pareto: 15 h / week', badge: 'the vital 20%', color: 'var(--amber)',
       children: [
-        { id: 'p1', title: '5h — Audit manuali su siti veri', tag: 'vital', hours: 5, sub: 'Skill e portfolio crescono <b>insieme</b> — questa è la professione stessa' },
-        { id: 'p2', title: '4h — NVDA + HTML semantico', tag: 'vital', hours: 4, sub: 'Screen reader gratuito. Obiettivo: <b>checkout a occhi chiusi</b>' },
-        { id: 'p3', title: '3h — Studio CPACC', tag: 'vital', hours: 3, sub: '~60 ore totali · l’unica certificazione che i recruiter filtrano' },
-        { id: 'p4', title: '2h — LinkedIn, 2 post/settimana', tag: 'vital', hours: 2, sub: 'Documenta i tuoi audit: il marketing del tuo futuro lavoro' },
-        { id: 'p5', title: '0,5h — CSS/JS oltre il necessario', tag: 'capped', hours: 0.5, sub: 'Seducente ma a basso rendimento: devi <b>valutare</b> codice, non costruire app' },
-        { id: 'p6', title: '0,5h — Altri social', tag: 'capped', hours: 0.5, sub: 'YouTube e newsletter verranno dopo: sono leva, non motore' },
-        { id: 'p7', title: '0h — Leggere senza auditare', tag: 'banned', hours: 0, sub: 'Sensazione di progresso, <b>zero prove</b>. Vietato come attività a sé' },
+        { id: 'p1', title: '5h — Manual audits on real sites', tag: 'vital', hours: 5, sub: 'Skill and portfolio grow <b>together</b> — this IS the job' },
+        { id: 'p2', title: '4h — Screen reader + semantic HTML', tag: 'vital', hours: 4, sub: 'NVDA is free. Goal: complete a <b>checkout flow blindfolded</b>' },
+        { id: 'p3', title: '3h — CPACC study', tag: 'vital', hours: 3, sub: '~60 hours total · the one credential recruiters filter for' },
+        { id: 'p4', title: '2h — LinkedIn, 2 posts/week', tag: 'vital', hours: 2, sub: 'Document your audit findings: the marketing dept of your future job' },
+        { id: 'p5', title: '0.5h — Deep CSS/JS beyond audits', tag: 'capped', hours: 0.5, sub: 'Seductive but low-yield: you must <b>evaluate</b> code, not build apps' },
+        { id: 'p6', title: '0.5h — Other social platforms', tag: 'capped', hours: 0.5, sub: 'YouTube & newsletters come later: leverage, not the engine' },
+        { id: 'p7', title: '0h — Reading without auditing', tag: 'banned', hours: 0, sub: 'Feels like progress, produces <b>zero evidence</b>. Banned as a standalone activity' },
       ]
     },
     {
-      id: 'phases', title: 'Le 6 fasi', badge: 'M0 → M15', color: 'var(--coral)',
+      id: 'phases', title: 'The 6 phases', badge: 'M0 → M15', color: 'var(--coral)',
       children: [
-        { id: 'f0', title: 'F0 · Setup — settimana 1', sub: 'LinkedIn riposizionato · sito personale · NVDA installato · <b>primo post pubblicato</b>' },
+        { id: 'f0', title: 'P0 · Setup — week 1', sub: 'Repositioned LinkedIn · simple personal site · NVDA installed · <b>first post published</b>' },
         {
-          id: 'f1', title: 'F1 · Fondamenta — M1–4', sub: 'WCAG 2.2 <b>testando</b> siti veri di Brescia, non leggendo',
+          id: 'f1', title: 'P1 · Foundations — M1–4', sub: 'Learn WCAG 2.2 by <b>testing real local websites</b>, not by reading',
           children: [
-            { id: 'f1e1', title: 'Exit: walkthrough NVDA < 30 min', sub: 'Su qualsiasi sito nuovo, tastiera + screen reader' },
-            { id: 'f1e2', title: 'Exit: errore → criterio WCAG', sub: 'Lo mappi <b>senza cercarlo</b> — a memoria' },
-            { id: 'f1e3', title: 'Exit: ≥80% ore VITALI × 4 settimane', sub: 'Il registro delle ore non mente' },
+            { id: 'f1e1', title: 'Exit: NVDA walkthrough < 30 min', sub: 'Any unfamiliar site, keyboard + screen reader' },
+            { id: 'f1e2', title: 'Exit: error → WCAG criterion', sub: 'Map any finding to its criterion <b>from memory</b>' },
+            { id: 'f1e3', title: 'Exit: ≥80% VITAL hours × 4 weeks', sub: 'The hours log does not lie' },
           ]
         },
         {
-          id: 'f2', title: 'F2 · Portfolio — M3–6', sub: '3–5 audit completi pubblicati · 2 offerti <b>gratis</b> → prima referenza',
+          id: 'f2', title: 'P2 · Portfolio — M3–6', sub: '3–5 full audit reports published · 2 offered <b>free</b> → first reference',
           children: [
-            { id: 'f2e1', title: 'Exit: 3 report online', sub: 'Scope, metodo, severità, criterio WCAG, fix concreto' },
-            { id: 'f2e2', title: 'Exit: 1 azienda risponde', sub: 'Metà ignorerà — una basta' },
-            { id: 'f2e3', title: 'Exit: 8+ post LinkedIn', sub: 'Screenshot reali + riferimento al criterio' },
+            { id: 'f2e1', title: 'Exit: 3 reports online', sub: 'Scope, method, severity, WCAG mapping, concrete fixes' },
+            { id: 'f2e2', title: 'Exit: 1 business responds', sub: 'Half will ignore you — one is enough' },
+            { id: 'f2e3', title: 'Exit: 8+ LinkedIn posts', sub: 'Real screenshots + criterion references' },
           ]
         },
         {
-          id: 'f3', title: 'F3 · Certificazione CPACC — M4–6', sub: 'Esame ~€450 · prenota entro M6 anche se non ti senti pronto',
+          id: 'f3', title: 'P3 · CPACC certification — M4–6', sub: 'Exam ≈ €450 · book by M6 even if you feel unready',
           children: [
-            { id: 'f3e1', title: 'Exit: CPACC in mano', sub: 'Su CV e LinkedIn — la parola chiave che passa i filtri' },
+            { id: 'f3e1', title: 'Exit: CPACC in hand', sub: 'On CV and LinkedIn — the keyword that passes recruiter filters' },
           ]
         },
         {
-          id: 'f4', title: 'F4 · Ruolo ponte — M5–9', sub: 'Junior front-end / QA / web editor · <b>≥ €1.400 netti</b> · mai nel vuoto: cambi diretto',
+          id: 'f4', title: 'P4 · Bridge role — M5–9', sub: 'Junior front-end / QA / web editor · <b>≥ current salary</b> · never jump into the void: switch directly',
           children: [
-            { id: 'f4e1', title: 'Exit: offerta firmata', sub: '…oppure la F5 atterra prima — esito ancora migliore' },
+            { id: 'f4e1', title: 'Exit: signed offer', sub: '…or P5 lands first — an even better outcome' },
           ]
         },
         {
-          id: 'f5', title: 'F5 · La caccia — M8–13', sub: '3 canali: ruoli EU remote · aziende italiane esposte · tuoi clienti',
+          id: 'f5', title: 'P5 · The hunt — M8–13', sub: '3 channels: remote EU roles · local firms with legal exposure · your own audit clients',
           children: [
-            { id: 'f5e1', title: '10 candidature/mese minimo', sub: 'LinkedIn, IAAP career center, agenzie Brescia–Milano' },
-            { id: 'f5e2', title: 'Audit freelance €1.700–3.300', sub: '2–3 al mese = già uno stipendio' },
+            { id: 'f5e1', title: '10 quality applications / month', sub: 'LinkedIn, IAAP career center, local web agencies' },
+            { id: 'f5e2', title: 'Freelance audits €1,700–3,300', sub: '2–3 per month already equals a salary' },
           ]
         },
       ]
     },
     {
-      id: 'triggers', title: 'Trigger numerici', badge: 'mai a sensazione', color: 'var(--red)',
+      id: 'triggers', title: 'Numeric triggers', badge: 'never on feelings', color: 'var(--red)',
       children: [
-        { id: 't1', title: 'Lasci OBI solo se…', sub: '<b>€1.500/mese digitali per 3 mesi consecutivi</b> — stipendio ponte, freelance o offerta' },
-        { id: 't2', title: '…oppure contratto firmato', sub: 'Le sensazioni non sono dati. La regola dei 3 mesi sì' },
-        { id: 't3', title: 'Check M9: non è scattato?', sub: 'Diagnosi meccanica: registro ore → qualità portfolio → volume candidature' },
+        { id: 't1', title: 'Quit your day job only if…', sub: '<b>€1,500/month of digital income for 3 consecutive months</b> — bridge salary, freelance or offer' },
+        { id: 't2', title: '…or a signed contract', sub: 'Feelings are not data. The 3-month rule is' },
+        { id: 't3', title: 'Month-9 check: not triggered?', sub: 'Mechanical diagnosis: hours log → portfolio quality → application volume' },
       ]
     },
     {
-      id: 'money', title: 'Soldi & piani B', color: 'var(--brown)',
+      id: 'money', title: 'Money & fallback plans', color: 'var(--brown)',
       children: [
-        { id: 'm1', title: 'Costo totale: €500–800', sub: 'Esame €450 + dominio €50 · tutto il resto è gratuito · <b>niente debiti</b>' },
-        { id: 'm2', title: 'Piano A — resta nel ruolo ponte', sub: 'Ogni mese di esperienza web composta verso il ruolo specialist' },
-        { id: 'm3', title: 'Piano B — freelance per agenzie', sub: 'Le agenzie di Brescia servono esattamente le PMI che l’EAA obbliga' },
-        { id: 'm4', title: 'Piano C — titolo allargato', sub: '“QA tester — accessibility focus”: si entra prima, stessa destinazione' },
-        { id: 'm5', title: 'Mai: content creator', sub: 'I contenuti sono lo <b>showroom</b>, non la fabbrica' },
+        { id: 'm1', title: 'Total cost: €500–800', sub: 'Exam €450 + domain €50 · everything else is free · <b>no debt, no runway needed</b>' },
+        { id: 'm2', title: 'Fallback A — stay in the bridge role', sub: 'Every month of professional web experience compounds toward the specialist role' },
+        { id: 'm3', title: 'Fallback B — freelance for agencies', sub: 'Local agencies serve exactly the SMEs the EAA now covers' },
+        { id: 'm4', title: 'Fallback C — widen the job title', sub: '"QA tester — accessibility focus": faster to enter, same destination' },
+        { id: 'm5', title: 'Never: content creator as a job', sub: 'Content is the <b>showroom</b>, not the factory' },
       ]
     },
     {
-      id: 'checklist', title: 'Checklist 90 giorni', badge: '0/5', color: 'var(--sage)', isChecklist: true,
+      id: 'checklist', title: '90-day checklist', badge: '0/5', color: 'var(--sage)', isChecklist: true,
       children: [
-        { id: 'c1', check: true, title: 'Sett. 1 — Infrastruttura + primo post', sub: 'LinkedIn, sito, NVDA, “primo finding venerdì”' },
-        { id: 'c2', check: true, title: 'Sett. 2–4 — 20+ violazioni reali', sub: 'Un sito locale, criteri A/AA testati uno a uno' },
-        { id: 'c3', check: true, title: 'Sett. 5–8 — NVDA ogni giorno', sub: '30 min · checkout completo a occhi chiusi' },
-        { id: 'c4', check: true, title: 'Sett. 9–12 — Primo report pubblicato', sub: 'Offerto gratis all’azienda · 8 post totali' },
-        { id: 'c5', check: true, title: 'Sett. 13 — Review → prenota l’esame', sub: 'Ore ≥80% vitali? Allora CPACC nel calendario' },
+        { id: 'c1', check: true, title: 'Week 1 — Infrastructure + first post', sub: 'LinkedIn, personal site, NVDA, "first finding on Friday"' },
+        { id: 'c2', check: true, title: 'Weeks 2–4 — 20+ real violations found', sub: 'One local website, A/AA criteria tested one by one' },
+        { id: 'c3', check: true, title: 'Weeks 5–8 — NVDA daily', sub: '30 min/day · full checkout flow with eyes closed' },
+        { id: 'c4', check: true, title: 'Weeks 9–12 — First report published', sub: 'Offered free to the business · 8 posts total' },
+        { id: 'c5', check: true, title: 'Week 13 — Review → book the exam', sub: 'Hours ≥80% vital? Then CPACC goes in the calendar' },
       ]
     },
   ]
 };
 
+/* ---------------- State ---------------- */
 const collapsed = new Set();
 const nodes = new Map();
 const LS_KEY = 'a11y-roadmap-checks';
-const checks = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+let checks = {};
+try { checks = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { checks = {}; }
 
 const canvas = document.getElementById('canvas');
 const svg = document.getElementById('links');
@@ -322,6 +311,7 @@ const PAD_X = 40, PAD_Y = 40;
 let zoom = 1, panX = 0, panY = 0;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------------- Build DOM ---------------- */
 function buildNode(data, parent, depth) {
   const el = document.createElement('div');
   el.className = 'node' + (depth === 0 ? ' root' : '');
@@ -337,7 +327,7 @@ function buildNode(data, parent, depth) {
   inner += `</span></div>`;
   if (data.sub) inner += `<div class="sub">${data.sub}</div>`;
   if (data.tag) {
-    const labels = { vital: 'VITALE', capped: 'LIMITATO', banned: 'VIETATO' };
+    const labels = { vital: 'VITAL', capped: 'CAPPED', banned: 'BANNED' };
     inner = inner.replace('</span></div>',
       `<span class="tag ${data.tag}">${labels[data.tag]}</span></span></div>`);
   }
@@ -375,7 +365,7 @@ function buildNode(data, parent, depth) {
     const box = el.querySelector('input');
     box.addEventListener('change', () => {
       checks[data.id] = box.checked;
-      localStorage.setItem(LS_KEY, JSON.stringify(checks));
+      try { localStorage.setItem(LS_KEY, JSON.stringify(checks)); } catch (e) {}
       updateChecklistBadge();
     });
     box.addEventListener('click', e => e.stopPropagation());
@@ -396,6 +386,7 @@ function getColor(rec) {
   return rec.parent ? getColor(rec.parent) : null;
 }
 
+/* ---------------- Tidy-tree layout ---------------- */
 let cursorY = PAD_Y;
 function layout(rec, depth) {
   rec.x = PAD_X + depth * H_GAP;
@@ -411,6 +402,7 @@ function layout(rec, depth) {
   }
 }
 
+/* ---------------- Animation loop ---------------- */
 let raf = null;
 function animate() {
   let moving = false;
@@ -496,6 +488,7 @@ function isVisible(rec) {
   return true;
 }
 
+/* ---------------- Expand / collapse ---------------- */
 function toggle(id, force) {
   const rec = nodes.get(id);
   if (!rec.hasKids) return;
@@ -528,6 +521,7 @@ function toggle(id, force) {
 }
 function isVisibleBefore(rec) { return rec.el.style.display !== 'none' && rec.op > 0.02; }
 
+/* ---------------- Checklist badge ---------------- */
 function updateChecklistBadge() {
   const cl = nodes.get('checklist');
   const total = cl.data.children.length;
@@ -536,6 +530,7 @@ function updateChecklistBadge() {
   if (badge) badge.textContent = `${done}/${total}`;
 }
 
+/* ---------------- Keyboard navigation ---------------- */
 function navKeys(e, rec) {
   let target = null;
   if (e.key === 'ArrowRight' && rec.hasKids && !collapsed.has(rec.data.id)) target = nodes.get(rec.data.children[0].id);
@@ -550,6 +545,7 @@ function navKeys(e, rec) {
   if (target) { e.preventDefault(); target.el.focus(); }
 }
 
+/* ---------------- Pan & zoom ---------------- */
 function applyView() {
   canvas.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
   document.getElementById('zoomLabel').textContent = Math.round(zoom * 100) + '%';
@@ -590,6 +586,7 @@ viewport.addEventListener('wheel', e => {
   zoom = nz; applyView();
 }, { passive: false });
 
+/* ---------------- Toolbar ---------------- */
 document.getElementById('btnExpand').addEventListener('click', () => { collapsed.clear(); nodes.forEach(r => { if (r.hasKids) { r.el.classList.add('open'); r.el.setAttribute('aria-expanded', 'true'); } }); relayout(); });
 document.getElementById('btnCollapse').addEventListener('click', () => {
   nodes.forEach(r => { if (r.depth >= 1 && r.hasKids) { collapsed.add(r.data.id); r.el.classList.remove('open'); r.el.setAttribute('aria-expanded', 'false'); } });
@@ -599,6 +596,7 @@ document.getElementById('btnZoomIn').addEventListener('click', () => { zoom = Ma
 document.getElementById('btnZoomOut').addEventListener('click', () => { zoom = Math.max(.3, zoom / 1.15); applyView(); });
 document.getElementById('btnFit').addEventListener('click', fit);
 
+/* ---------------- Boot ---------------- */
 buildNode(TREE, null, 0);
 nodes.forEach(r => { if (r.depth >= 1 && r.hasKids) collapsed.add(r.data.id); });
 relayout();
